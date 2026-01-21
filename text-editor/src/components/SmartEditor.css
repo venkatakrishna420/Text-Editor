@@ -1,0 +1,322 @@
+.smart-editor-container {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.smart-editor-wrapper {
+    border: 1px solid hsl(var(--border));
+    border-radius: 8px;
+    background-color: hsl(var(--background));
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.toolbar-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px;
+    border-bottom: 1px solid hsl(var(--border));
+    background-color: hsl(var(--muted));
+    flex-wrap: wrap;
+}
+
+.smart-editor-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.toolbar-extra-items {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.toolbar-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 36px;
+    height: 36px;
+    padding: 6px 8px;
+    border: 1px solid hsl(var(--border));
+    border-radius: 6px;
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    font-size: 14px;
+}
+
+.toolbar-btn:hover {
+    background-color: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+    border-color: hsl(var(--primary));
+}
+
+.toolbar-btn.listening {
+    background-color: #ef4444;
+    color: white;
+    border-color: #dc2626;
+}
+
+.toolbar-select {
+    padding: 6px 8px;
+    border: 1px solid hsl(var(--border));
+    border-radius: 6px;
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+.toolbar-select:hover {
+    background-color: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+    border-color: hsl(var(--primary));
+}
+
+.toolbar-emoji-wrapper {
+    position: relative;
+}
+
+.emoji-picker-container {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 1000;
+    margin-top: 8px;
+    border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    background-color: hsl(var(--card));
+    padding: 8px;
+}
+
+.emoji-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+}
+
+.emoji-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid hsl(var(--border));
+    border-radius: 6px;
+    background-color: hsl(var(--background));
+    cursor: pointer;
+    font-size: 20px;
+    transition: all 0.2s ease;
+}
+
+.emoji-btn:hover {
+    background-color: hsl(var(--accent));
+    transform: scale(1.1);
+    border-color: hsl(var(--accent));
+}
+
+/* emoji-picker-react styles */
+.emoji-picker-container .epr {
+    border: none;
+    border-radius: 8px;
+    background-color: hsl(var(--card));
+}
+
+.emoji-picker-container .epr-header {
+    background-color: hsl(var(--muted));
+    border-bottom: 1px solid hsl(var(--border));
+}
+
+.emoji-picker-container .epr-search {
+    background-color: hsl(var(--background));
+    border: 1px solid hsl(var(--border));
+    border-radius: 6px;
+    margin: 8px;
+}
+
+.emoji-picker-container .epr-search input {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    border: none;
+}
+
+.emoji-picker-container .epr-emoji {
+    color: hsl(var(--foreground));
+}
+
+.emoji-picker-container .epr-emoji:hover {
+    background-color: hsl(var(--accent));
+    border-radius: 6px;
+}
+
+.smart-editor {
+    min-height: 300px;
+    padding: 16px;
+}
+
+.smart-editor.ql-container {
+    border: none;
+    font-family: inherit;
+}
+
+.smart-editor.ql-editor {
+    padding: 0;
+    min-height: 300px;
+    max-height: 600px;
+    overflow-y: auto;
+}
+
+.smart-editor.ql-editor.ql-blank::before {
+    color: hsl(var(--muted-foreground));
+    font-style: italic;
+}
+
+.smart-editor.ql-editor p,
+.smart-editor.ql-editor h1,
+.smart-editor.ql-editor h2,
+.smart-editor.ql-editor h3,
+.smart-editor.ql-editor ul,
+.smart-editor.ql-editor ol {
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+
+.mention-suggestions {
+    position: absolute;
+    top: 100%;
+    left: 16px;
+    right: 16px;
+    margin-top: 8px;
+    background-color: hsl(var(--card));
+    border: 1px solid hsl(var(--border));
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    max-height: 200px;
+    overflow-y: auto;
+    z-index: 50;
+}
+
+.mention-suggestion-item {
+    padding: 10px 12px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    color: hsl(var(--foreground));
+}
+
+.mention-suggestion-item:hover,
+.mention-suggestion-item.active {
+    background-color: hsl(var(--accent));
+    color: hsl(var(--accent-foreground));
+}
+
+.selected-file {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    margin-top: 8px;
+    background-color: hsl(var(--muted));
+    border: 1px solid hsl(var(--border));
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.selected-file button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: hsl(var(--muted-foreground));
+    transition: color 0.2s ease;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+}
+
+.selected-file button:hover {
+    color: hsl(var(--foreground));
+}
+
+/* Quill Editor Specific Styles */
+.ql-toolbar {
+    display: none;
+}
+
+.ql-snow .ql-stroke {
+    stroke: hsl(var(--foreground));
+}
+
+.ql-snow .ql-fill,
+.ql-snow .ql-stroke.ql-fill {
+    fill: hsl(var(--foreground));
+}
+
+.ql-snow .ql-picker-label {
+    color: hsl(var(--foreground));
+}
+
+.ql-snow.ql-toolbar button:hover,
+.ql-snow.ql-toolbar button.ql-active,
+.ql-snow.ql-toolbar button:focus,
+.ql-snow.ql-toolbar button:active,
+.ql-snow.ql-toolbar button.ql-selected {
+    color: hsl(var(--primary));
+}
+
+.ql-snow.ql-toolbar button:hover .ql-stroke,
+.ql-snow.ql-toolbar button.ql-active .ql-stroke,
+.ql-snow.ql-toolbar button:focus .ql-stroke,
+.ql-snow.ql-toolbar button:active .ql-stroke,
+.ql-snow.ql-toolbar button.ql-selected .ql-stroke {
+    stroke: hsl(var(--primary));
+}
+
+.ql-snow.ql-toolbar button:hover .ql-fill,
+.ql-snow.ql-toolbar button.ql-active .ql-fill,
+.ql-snow.ql-toolbar button:focus .ql-fill,
+.ql-snow.ql-toolbar button:active .ql-fill,
+.ql-snow.ql-toolbar button.ql-selected .ql-fill,
+.ql-snow.ql-toolbar button:hover .ql-stroke.ql-fill,
+.ql-snow.ql-toolbar button.ql-active .ql-stroke.ql-fill,
+.ql-snow.ql-toolbar button:focus .ql-stroke.ql-fill,
+.ql-snow.ql-toolbar button:active .ql-stroke.ql-fill,
+.ql-snow.ql-toolbar button.ql-selected .ql-stroke.ql-fill {
+    fill: hsl(var(--primary));
+}
+
+@media (max-width: 640px) {
+    .smart-editor-toolbar {
+        gap: 6px;
+        padding: 8px;
+    }
+
+    .toolbar-btn {
+        min-width: 32px;
+        height: 32px;
+        padding: 4px 6px;
+        font-size: 13px;
+    }
+
+    .toolbar-select {
+        padding: 4px 6px;
+        font-size: 13px;
+    }
+
+    .smart-editor.ql-editor {
+        min-height: 200px;
+        max-height: 400px;
+        padding: 12px;
+    }
+
+    .smart-editor-wrapper {
+        padding: 12px;
+    }
+}
